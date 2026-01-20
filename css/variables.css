@@ -1,0 +1,66 @@
+:root {
+  /* === カラーパレット - 阿波踊りテーマ === */
+  --color-primary: #1a5fb4;          /* 藍色（阿波藍） */
+  --color-primary-light: #3584e4;
+  --color-primary-dark: #0d3b75;
+  
+  --color-secondary: #e66100;        /* 橙色（提灯・祭） */
+  --color-secondary-light: #ff7800;
+  --color-secondary-dark: #b34d00;
+  
+  --color-accent: #26a269;           /* すだち緑 */
+  --color-accent-light: #33d17a;
+  
+  --color-gold: #f5c211;             /* ゴールド */
+  --color-gold-light: #ffd859;
+  
+  /* 背景色 */
+  --bg-parchment: #f5e6c8;           /* 羊皮紙 */
+  --bg-parchment-dark: #d4c4a8;
+  --bg-cream: #fff9e6;
+  --bg-dark: #241f1c;
+  
+  /* テキスト色 */
+  --text-primary: #3d3d3d;
+  --text-dark: #1a1a1a;
+  --text-light: #ffffff;
+  --text-muted: #6b6b6b;
+  
+  /* UI色 */
+  --success: #26a269;
+  --error: #e01b24;
+  --warning: #f5c211;
+  
+  /* === フォント === */
+  --font-main: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'メイリオ', sans-serif;
+  --font-display: 'Kosugi Maru', 'Noto Sans JP', sans-serif;
+  
+  /* === サイズ === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* === シャドウ === */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  /* === アニメーション === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  /* === ゲーム設定 === */
+  --game-width: 1280px;
+  --game-height: 720px;
+}
+
+/* ダークモード対応（将来拡張用） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-cream: #2d2d2d;
+    --text-primary: #e0e0e0;
+  }
+}

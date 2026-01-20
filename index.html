@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="徳島タイピングアドベンチャー『新・宝島』- 阿波踊りと徳島の文化を楽しみながらタイピングを学べる教育ゲーム">
+  <meta name="theme-color" content="#1a5fb4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <title>徳島タイピングアドベンチャー『新・宝島』</title>
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/images/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="game-wrapper">
+      
+      <!-- ========== タイトル画面 ========== -->
+      <section id="screen-title" class="screen active">
+        <div class="title-background"></div>
+        <div class="title-content">
+          <div class="title-logo">
+            <h1 class="title-main-text">徳島タイピングアドベンチャー</h1>
+            <h2 class="title-sub-text">『<span class="highlight">新・宝島</span>』</h2>
+          </div>
+          <div class="title-character">
+            <img src="assets/images/main-character.png" alt="主人公" class="title-hero animate-bounce">
+          </div>
+          <div class="title-buttons">
+            <button id="btn-start" class="btn btn-gold btn-large">
+              <span class="btn-icon-text">🎮</span>
+              ゲームスタート
+            </button>
+            <button id="btn-continue" class="btn btn-primary hidden">
+              <span class="btn-icon-text">📖</span>
+              つづきから
+            </button>
+            <button id="btn-collection" class="btn btn-secondary">
+              <span class="btn-icon-text">📚</span>
+              お宝図鑑
+            </button>
+          </div>
+          <div class="title-footer">
+            <p class="version-text">Ver 1.0.0</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ========== マップ画面 ========== -->
+      <section id="screen-map" class="screen">
+        <div class="map-overlay"></div>
+        
+        <!-- ヘッダー -->
+        <header class="map-header">
+          <h1 class="map-title">
+            <span class="map-title-bracket">『</span>
+            徳島タイピングアドベンチャー
+            <span class="map-title-bracket">』</span>
+          </h1>
+        </header>
+        
+        <!-- ルートライン（SVG） -->
+        <svg class="route-lines" viewBox="0 0 1280 720" preserveAspectRatio="none">
+          <path class="route-line" d="M 168 105 Q 250 200, 100 380" />
+          <path class="route-line" d="M 100 380 Q 200 400, 488 330" />
+          <path class="route-line" d="M 488 330 Q 600 310, 872 296" />
+          <path class="route-line" d="M 872 296 Q 900 200, 744 105" />
+          <path class="route-line" d="M 744 105 Q 900 80, 1128 105" />
+        </svg>
+        
+        <!-- ステージノード -->
+        <div class="stage-nodes">
+          <div class="stage-node" data-stage="1">
+            <div class="stage-number">1</div>
+            <div class="stage-icon">🏔️</div>
+            <div class="stage-label">西山（スタート）</div>
+          </div>
+          <div class="stage-node" data-stage="2">
+            <div class="stage-number">2</div>
+            <div class="stage-icon">🏖️</div>
+            <div class="stage-label">南海岸</div>
+          </div>
+          <div class="stage-node" data-stage="3">
+            <div class="stage-number">3</div>
+            <div class="stage-icon">🌾</div>
+            <div class="stage-label">中央原原</div>
+          </div>
+          <div class="stage-node" data-stage="4">
+            <div class="stage-number">4</div>
+            <div class="stage-icon">🎭</div>
+            <div class="stage-label">東島市</div>
+          </div>
+          <div class="stage-node locked" data-stage="5">
+            <div class="stage-number">5</div>
+            <div class="stage-icon">🍊</div>
+            <div class="stage-label">北辰域</div>
+          </div>
+          <div class="stage-node locked" data-stage="6">
+            <div class="stage-number">6</div>
+            <div class="stage-icon">🌀</div>
+            <div class="stage-label">鳴門崎峡（ゴール）</div>
+          </div>
+        </div>
+        
+        <!-- プレイヤーキャラクター -->
+        <div class="player-character">
+          <div class="player-frame">
+            <div class="player-label">主人公</div>
+            <img src="assets/images/main-character.png" alt="主人公" class="player-image">
+          </div>
+        </div>
+        
+        <!-- フッターメニュー -->
+        <footer class="map-footer">
+          <button class="menu-btn" id="btn-items">
+            <span class="menu-btn-icon">🎒</span>
+            <span class="menu-btn-text">アイテム</span>
+          </button>
+          <button class="menu-btn" id="btn-status">
+            <span class="menu-btn-icon">🏺</span>
+            <span class="menu-btn-text">こうにゅう</span>
+          </button>
+          <button class="menu-btn" id="btn-history">
+            <span class="menu-btn-icon">📜</span>
+            <span class="menu-btn-text">りれき</span>
+          </button>
+          <button class="menu-btn" id="btn-zukan">
+            <span class="menu-btn-icon">📖</span>
+            <span class="menu-btn-text">お宝図鑑</span>
+          </button>
+          <button class="menu-btn" id="btn-settings">
+            <span class="menu-btn-icon">⚙️</span>
+            <span class="menu-btn-text">せってい</span>
+          </button>
+        </footer>
+      </section>
+      
+      <!-- ========== ゲーム画面 ========== -->
+      <section id="screen-game" class="screen">
+        <div class="game-overlay"></div>
+        
+        <!-- フェスティバルフラッグ -->
+        <div class="festival-flags">
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+          <div class="flag"></div>
+        </div>
+        
+        <!-- ゲームヘッダー -->
+        <div class="game-header">
+          <div class="stat-box">
+            <span class="stat-icon">⏱️</span>
+            <span class="stat-label">時間:</span>
+            <span class="stat-value" id="game-timer">120秒</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon">🎯</span>
+            <span class="stat-label">点数:</span>
+            <span class="stat-value" id="game-score">0点</span>
+          </div>
+        </div>
+        
+        <!-- コンボ表示 -->
+        <div class="combo-display" id="combo-display">
+          <div class="combo-count" id="combo-count">0</div>
+          <div class="combo-label">コンボ!</div>
+        </div>
+        
+        <!-- 入力表示ボード -->
+        <div class="typing-board">
+          <div class="typing-panel">
+            <div class="word-display" id="word-display">
+              <!-- 文字がJSで動的に生成される -->
+            </div>
+            <div class="romaji-display" id="romaji-display">
+              <span class="romaji-typed" id="romaji-typed"></span>
+              <span class="romaji-remaining" id="romaji-remaining">naruto</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- ボルテージゲージ -->
+        <div class="voltage-container">
+          <div class="voltage-bar">
+            <div class="voltage-fill" id="voltage-fill"></div>
+          </div>
+          <div class="voltage-label">ボルテージゲージ</div>
+        </div>
+        
+        <!-- 踊り子たち -->
+        <div class="dancers-container">
+          <img src="assets/images/dancers.png" alt="阿波踊り" class="dancers-image">
+        </div>
+        
+        <!-- 音符アニメーション用 -->
+        <div class="music-notes" id="music-notes"></div>
+        
+        <!-- カウントダウン -->
+        <div class="countdown-overlay hidden" id="countdown-overlay">
+          <div class="countdown-number" id="countdown-number">3</div>
+        </div>
+        
+        <!-- 一時停止メニュー -->
+        <div class="pause-menu hidden" id="pause-menu">
+          <h2 class="pause-title">⏸️ ポーズ中</h2>
+          <div class="pause-buttons">
+            <button class="btn btn-primary" id="btn-resume">▶️ つづける</button>
+            <button class="btn btn-secondary" id="btn-retry">🔄 やりなおす</button>
+            <button class="btn" id="btn-quit">🏠 マップにもどる</button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ========== 結果画面 ========== -->
+      <section id="screen-result" class="screen">
+        <div class="result-background"></div>
+        <div class="result-content">
+          <h1 class="result-title">🎉 ステージクリア！</h1>
+          <div class="result-stats">
+            <div class="result-stat">
+              <span class="stat-name">スコア</span>
+              <span class="stat-num" id="result-score">0</span>
+              <span class="stat-unit">点</span>
+            </div>
+            <div class="result-stat">
+              <span class="stat-name">最大コンボ</span>
+              <span class="stat-num" id="result-combo">0</span>
+            </div>
+            <div class="result-stat">
+              <span class="stat-name">正確率</span>
+              <span class="stat-num" id="result-accuracy">0</span>
+              <span class="stat-unit">%</span>
+            </div>
+          </div>
+          <div class="result-reward hidden" id="result-reward">
+            <h3>🎁 新しいお宝を発見!</h3>
+            <div class="reward-item" id="reward-item"></div>
+          </div>
+          <div class="result-buttons">
+            <button class="btn btn-gold" id="btn-next">次のステージへ ➡️</button>
+            <button class="btn btn-primary" id="btn-retry-result">もういちど 🔄</button>
+            <button class="btn" id="btn-map">マップにもどる 🗺️</button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ========== 図鑑画面 ========== -->
+      <section id="screen-collection" class="screen">
+        <header class="collection-header">
+          <button class="btn btn-icon" id="btn-collection-back">⬅️</button>
+          <h1 class="collection-title">📖 お宝図鑑</h1>
+          <div class="collection-count">
+            <span id="collection-owned">0</span> / <span id="collection-total">0</span>
+          </div>
+        </header>
+        <div class="collection-tabs">
+          <button class="tab-btn active" data-category="all">すべて</button>
+          <button class="tab-btn" data-category="tokusanhin">特産品</button>
+          <button class="tab-btn" data-category="meisho">名所</button>
+          <button class="tab-btn" data-category="bunka">文化</button>
+        </div>
+        <div class="collection-grid" id="collection-grid">
+          <!-- 図鑑アイテムがJSで生成される -->
+        </div>
+      </section>
+      
+      <!-- ========== 設定画面 ========== -->
+      <section id="screen-settings" class="screen">
+        <header class="settings-header">
+          <button class="btn btn-icon" id="btn-settings-back">⬅️</button>
+          <h1 class="settings-title">⚙️ せってい</h1>
+        </header>
+        <div class="settings-content">
+          <div class="setting-group">
+            <h3>がくねん</h3>
+            <div class="setting-options">
+              <label class="radio-option">
+                <input type="radio" name="grade" value="low" checked>
+                <span>ていがくねん</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="grade" value="mid">
+                <span>ちゅうがくねん</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="grade" value="high">
+                <span>こうがくねん</span>
+              </label>
+            </div>
+          </div>
+          <div class="setting-group">
+            <h3>おんりょう</h3>
+            <div class="setting-slider">
+              <input type="range" id="volume-bgm" min="0" max="100" value="70">
+              <label>BGM</label>
+            </div>
+            <div class="setting-slider">
+              <input type="range" id="volume-se" min="0" max="100" value="80">
+              <label>こうかおん</label>
+            </div>
+          </div>
+          <div class="setting-group">
+            <h3>その他</h3>
+            <label class="checkbox-option">
+              <input type="checkbox" id="setting-hint" checked>
+              <span>ヒントひょうじ</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" id="setting-furigana" checked>
+              <span>ふりがなひょうじ</span>
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btn-save-settings">ほぞんする</button>
+        </div>
+      </section>
+      
+    </div>
+  </div>
+  
+  <!-- JavaScript -->
+  <script src="js/romaji-dict.js"></script>
+  <script src="js/save-manager.js"></script>
+  <script src="js/typing-system.js"></script>
+  <script src="js/game-engine.js"></script>
+  <script src="js/ui-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

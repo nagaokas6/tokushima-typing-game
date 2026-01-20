@@ -1,0 +1,10 @@
+{
+  "name": "徳島タイピングアドベンチャー 新・宝島",
+  "short_name": "徳島タイピング",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5e6c8",
+  "theme_color": "#1a5fb4",
+  "orientation": "landscape",
+  "lang": "ja"
+}
